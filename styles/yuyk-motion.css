@@ -18,6 +18,30 @@ body {
               color 0.7s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* Ensure Let's Talk CTA button never has an underline or bottom border */
+.nav .nav__cta,
+.nav__links .nav__cta,
+.nav__cta {
+  background: var(--brand, #5b3df5) !important;
+  color: #ffffff !important;
+  text-decoration: none !important;
+  border: 0 !important;
+  border-bottom: none !important;
+}
+.nav .nav__cta:hover,
+.nav__links .nav__cta:hover,
+.nav__cta:hover,
+.nav .nav__cta:focus,
+.nav .nav__cta:active,
+.nav .nav__cta[aria-current="page"],
+.nav__links .nav__cta[aria-current="page"] {
+  background: #4c32d8 !important;
+  color: #ffffff !important;
+  text-decoration: none !important;
+  border: 0 !important;
+  border-bottom: none !important;
+}
+
 body[data-theme="navy"] .nav,
 body:has(.pd) .nav {
   background: #050f2e !important;
@@ -32,16 +56,19 @@ body[data-theme="navy"] .nav .wordmark__logo--light,
 body:has(.pd) .nav .wordmark__logo--light {
   display: inline-block !important;
 }
-body[data-theme="navy"] .nav a,
-body:has(.pd) .nav a {
+body[data-theme="navy"] .nav__links a:not(.nav__cta),
+body:has(.pd) .nav__links a:not(.nav__cta) {
   color: #e8ecf8;
+  text-decoration: none !important;
+  border-bottom: none !important;
 }
-body[data-theme="navy"] .nav a:hover,
-body:has(.pd) .nav a:hover,
-body[data-theme="navy"] .nav a[aria-current="page"],
-body:has(.pd) .nav a[aria-current="page"] {
+body[data-theme="navy"] .nav__links a:not(.nav__cta):hover,
+body:has(.pd) .nav__links a:not(.nav__cta):hover,
+body[data-theme="navy"] .nav__links a:not(.nav__cta)[aria-current="page"],
+body:has(.pd) .nav__links a:not(.nav__cta)[aria-current="page"] {
   color: #ffaf0d !important;
-  border-bottom-color: #ffaf0d !important;
+  text-decoration: none !important;
+  border-bottom: none !important;
 }
 body[data-theme="navy"] .nav__btn,
 body:has(.pd) .nav__btn {
@@ -60,13 +87,16 @@ body[data-theme="dark"] .nav .wordmark__logo--dark {
 body[data-theme="dark"] .nav .wordmark__logo--light {
   display: inline-block !important;
 }
-body[data-theme="dark"] .nav a {
+body[data-theme="dark"] .nav__links a:not(.nav__cta) {
   color: #e8ecf8;
+  text-decoration: none !important;
+  border-bottom: none !important;
 }
-body[data-theme="dark"] .nav a:hover,
-body[data-theme="dark"] .nav a[aria-current="page"] {
+body[data-theme="dark"] .nav__links a:not(.nav__cta):hover,
+body[data-theme="dark"] .nav__links a:not(.nav__cta)[aria-current="page"] {
   color: #ffaf0d !important;
-  border-bottom-color: #ffaf0d !important;
+  text-decoration: none !important;
+  border-bottom: none !important;
 }
 body[data-theme="dark"] .nav__btn {
   border-color: rgba(255, 255, 255, 0.2);
@@ -84,13 +114,16 @@ body[data-theme="amber"] .nav .wordmark__logo--dark {
 body[data-theme="amber"] .nav .wordmark__logo--light {
   display: none !important;
 }
-body[data-theme="amber"] .nav a {
+body[data-theme="amber"] .nav__links a:not(.nav__cta) {
   color: #050f2e;
+  text-decoration: none !important;
+  border-bottom: none !important;
 }
-body[data-theme="amber"] .nav a:hover,
-body[data-theme="amber"] .nav a[aria-current="page"] {
+body[data-theme="amber"] .nav__links a:not(.nav__cta):hover,
+body[data-theme="amber"] .nav__links a:not(.nav__cta)[aria-current="page"] {
   color: #050f2e !important;
-  border-bottom-color: #050f2e !important;
+  text-decoration: none !important;
+  border-bottom: none !important;
 }
 
 body[data-theme="light"] .nav {
@@ -104,13 +137,16 @@ body[data-theme="light"] .nav .wordmark__logo--dark {
 body[data-theme="light"] .nav .wordmark__logo--light {
   display: none !important;
 }
-body[data-theme="light"] .nav a {
+body[data-theme="light"] .nav__links a:not(.nav__cta) {
   color: #050f2e !important;
+  text-decoration: none !important;
+  border-bottom: none !important;
 }
-body[data-theme="light"] .nav a:hover,
-body[data-theme="light"] .nav a[aria-current="page"] {
+body[data-theme="light"] .nav__links a:not(.nav__cta):hover,
+body[data-theme="light"] .nav__links a:not(.nav__cta)[aria-current="page"] {
   color: #ffaf0d !important;
-  border-bottom-color: #ffaf0d !important;
+  text-decoration: none !important;
+  border-bottom: none !important;
 }
 
 [data-theme="light"],

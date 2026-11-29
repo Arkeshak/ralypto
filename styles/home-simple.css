@@ -685,28 +685,50 @@
   opacity: 0.9;
   letter-spacing: 0.01em;
   padding: 0.45rem 0;
+  text-decoration: none !important;
+  border-bottom: none !important;
 }
 .nav__links a:not(.nav__cta):hover {
   opacity: 1;
   color: var(--amber, #ffaf0d) !important;
+  text-decoration: none !important;
+  border-bottom: none !important;
 }
 .nav__links a:not(.nav__cta)[aria-current="page"] {
   opacity: 1;
   color: var(--amber, #ffaf0d) !important;
-  border-bottom: 2px solid var(--amber, #ffaf0d) !important;
+  text-decoration: none !important;
+  border-bottom: none !important;
 }
-.nav__cta {
-  background: var(--violet);
-  color: #fff;
+.nav__cta,
+.nav .nav__cta,
+.nav__links .nav__cta {
+  background: var(--brand, #5b3df5) !important;
+  color: #fff !important;
   font-size: 0.85rem;
   font-weight: 600;
   padding: 0.55rem 1.2rem;
   border-radius: 999px;
   box-shadow: 0 10px 24px -10px rgba(91, 61, 245, 0.55);
+  text-decoration: none !important;
+  border: 0 !important;
+  border-bottom: none !important;
 }
-.nav__cta:hover {
-  background: #4c32d8;
+.nav__cta:hover,
+.nav .nav__cta:hover,
+.nav__links .nav__cta:hover,
+.nav__cta:focus,
+.nav .nav__cta:focus,
+.nav__cta:active,
+.nav .nav__cta:active,
+.nav__cta[aria-current="page"],
+.nav__links .nav__cta[aria-current="page"] {
+  background: #4c32d8 !important;
+  color: #fff !important;
   transform: translateY(-1px);
+  text-decoration: none !important;
+  border: 0 !important;
+  border-bottom: none !important;
 }
 .wordmark__logo {
   width: 130px;

@@ -1,9 +1,12 @@
 /* ===== Ralypto brand tokens ===== */
 :root {
-  --ink: #1b1530; /* violet ink, brand text */
-  --paper: #f5f6f8; /* cool paper */
+  --ink: #050f2e; /* brand text */
+  --paper: #fbfbfd; /* cool paper */
   --brand: #5b3df5; /* Ralypto violet */
-  --line: rgba(27, 21, 48, 0.14);
+  --violet: #5b3df5;
+  --navy: #050f2e;
+  --amber: #ffaf0d;
+  --line: rgba(5, 15, 46, 0.12);
 
   /* Software Lab: amber phosphor terminal */
   --sw-bg: #121008;
@@ -163,26 +166,26 @@ button {
   font-size: 0.95rem;
   line-height: 1;
   padding: 0.5rem 0;
-  border-bottom: 2px solid transparent;
+  border-bottom: none;
   display: inline-flex;
   align-items: center;
-  transition: color 0.2s, border-color 0.2s;
+  transition: color 0.2s;
 }
 .nav__links a:not(.nav__cta):hover,
 .nav__links a:not(.nav__cta)[aria-current="page"] {
-  border-bottom-color: currentColor;
+  border-bottom: none;
 }
 .nav__links a[data-lab="software"]:hover,
 .nav__links a[data-lab="software"][aria-current="page"] {
-  border-bottom-color: var(--sw-amber);
+  border-bottom: none;
 }
 .nav__links a[data-lab="creative"]:hover,
 .nav__links a[data-lab="creative"][aria-current="page"] {
-  border-bottom-color: var(--cr-pink);
+  border-bottom: none;
 }
 .nav__links a[data-lab="hardware"]:hover,
 .nav__links a[data-lab="hardware"][aria-current="page"] {
-  border-bottom-color: var(--hw-orange);
+  border-bottom: none;
 }
 .nav__links .nav__cta {
   background: var(--brand);

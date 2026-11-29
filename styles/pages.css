@@ -623,19 +623,23 @@
 }
 .contact__methods li { display: flex; }
 .contact__methods .contact__link { min-height: 44px; }
+.contact__methods a,
 .contact__link {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
   font-weight: 500;
   vertical-align: baseline;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration: none !important;
+  border-bottom: none !important;
   color: var(--ink);
   transition: color 0.15s ease, opacity 0.15s ease;
 }
+.contact__methods a:hover,
 .contact__link:hover {
   color: var(--brand);
+  text-decoration: none !important;
+  border-bottom: none !important;
 }
 .contact__link--whatsapp {
   color: #0b8043;
