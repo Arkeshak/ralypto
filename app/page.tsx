@@ -46,12 +46,6 @@ const work = ["shop-erp", "cafe-brand", "pump-controller", "tea-leaf-plucking-ro
   .map((s) => getProject(s))
   .filter((p): p is NonNullable<typeof p> => Boolean(p));
 
-/* Map each lab to a representative real project image for the card preview. */
-const labPreviewImages: Record<LabId, string> = {
-  software: "/work/shop-erp-dashboard.png",
-  creative: "/work/cafe-brand-identity.png",
-  hardware: "/work/pump-controller.jpg",
-};
 
 export default function Home() {
   return (
@@ -112,7 +106,6 @@ export default function Home() {
           <div className="hm-cards hm-cards--3">
             {divisions.map((d, i) => {
               const lab = labs[d.id];
-              const previewImg = labPreviewImages[d.id];
               return (
                 <div key={d.id} data-reveal style={{ transitionDelay: `${i * 0.1}s` }}>
                   <TiltCard><article className={`hm-card hm-card--${d.id}`}>
@@ -127,7 +120,7 @@ export default function Home() {
                       </Link>
                     </div>
                     <Link href={lab.path} className="hm-card__media" tabIndex={-1} aria-hidden="true">
-                      <img src={previewImg} alt={`${lab.name} work`} width={640} height={400} loading="lazy" decoding="async" />
+                      <LabPreview id={d.id} />
                     </Link>
                   </article></TiltCard>
                 </div>

@@ -417,6 +417,67 @@
   position: absolute;
   inset: 0;
   background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.15) 100%);
+  pointer-events: none;
+}
+
+/* Live animated motion previews inside the 3 Lab cards */
+.hm-cards--3 .hm-card__media {
+  aspect-ratio: 4 / 3;
+  background: #0d091a;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+.hm-pv {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.hm-pv--software {
+  background: var(--sw-bg, #121008);
+}
+.hm-pv--software::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .35;
+  background: repeating-linear-gradient(0deg, rgba(255, 176, 0, .05) 0 1px, transparent 1px 3px);
+}
+.hm-pv--software .hd-term {
+  padding: clamp(1rem, 2.8vw, 1.5rem);
+  font-size: clamp(.72rem, 1.4vw, .85rem);
+  height: 100%;
+  box-sizing: border-box;
+}
+.hm-pv--creative {
+  background: #0d091a;
+}
+.hm-pv--creative .cr-preview {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.hm-pv--hardware {
+  background-color: var(--hw-bg, #040816);
+  padding: .9rem 1rem;
+  background-image: linear-gradient(rgba(220, 232, 255, .08) 1px, transparent 1px), linear-gradient(90deg, rgba(220, 232, 255, .08) 1px, transparent 1px);
+  background-size: 24px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+.hm-pv--hardware .arm {
+  width: 100%;
+  height: 100%;
+  max-height: 240px;
+}
+.hm-cards--3 .hm-card:hover .hm-card__media {
+  transform: none;
 }
 .hm-card h3 a,
 .hm-card__body > .hm-textlink {
