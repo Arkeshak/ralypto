@@ -195,25 +195,35 @@ button {
   line-height: 1;
   padding: 0.65rem 1.25rem;
   border-radius: 999px;
-  border: 0;
+  border: 0 !important;
+  border-bottom: 0 !important;
+  text-decoration: none !important;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   white-space: nowrap;
   transition: background 0.2s, transform 0.15s;
 }
-.nav__links .nav__cta:hover {
+.nav__links .nav__cta:hover,
+.nav__links .nav__cta:focus,
+.nav__links .nav__cta:active {
   background: var(--ink);
   transform: translateY(-1px);
-  border: 0;
+  border: 0 !important;
+  border-bottom: 0 !important;
+  text-decoration: none !important;
 }
 .nav--software .nav__cta {
   background: var(--sw-amber);
   color: var(--sw-bg);
+  text-decoration: none !important;
+  border-bottom: 0 !important;
 }
 .nav--hardware .nav__cta {
   background: var(--hw-orange);
   color: #fff;
+  text-decoration: none !important;
+  border-bottom: 0 !important;
 }
 .nav__toggle {
   display: none;
@@ -855,11 +865,13 @@ button {
 }
 .footer__cols a {
   display: block;
-  text-decoration: none;
+  text-decoration: none !important;
   margin-bottom: 0.4rem;
+  transition: color 0.15s ease, opacity 0.15s ease;
 }
 .footer__cols a:hover {
-  text-decoration: underline;
+  text-decoration: none !important;
+  color: var(--cr-yellow);
 }
 .footer__contact-link {
   display: flex !important;

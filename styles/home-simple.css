@@ -640,52 +640,97 @@
 /* ---------- Why Ralypto ---------- */
 .hm-why__statement {
   font-family: var(--f-brand);
-  font-size: clamp(1.4rem, 3vw, 2.2rem);
+  font-size: clamp(1.4rem, 2.8vw, 2.2rem);
   font-weight: 600;
   line-height: 1.35;
   letter-spacing: -0.02em;
-  max-width: 42ch !important;
-  margin: 0 auto 3.5rem !important;
+  max-width: 44ch !important;
+  margin: 0 auto clamp(2.5rem, 5vw, 3.8rem) !important;
   text-align: center;
   color: var(--navy);
+  display: block !important;
 }
 .hm-why {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 2rem;
+  gap: clamp(1rem, 2vw, 1.5rem);
   grid-template-columns: repeat(4, 1fr);
+  align-items: stretch;
 }
 .hm-why li {
-  background: rgba(255, 255, 255, 0.5);
-  border: 1px solid rgba(5, 15, 46, 0.1);
-  border-radius: 20px;
-  padding: 1.8rem 1.4rem;
-  backdrop-filter: blur(10px);
-  transition: transform 0.25s ease, border-color 0.25s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(5, 15, 46, 0.12);
+  border-radius: 24px;
+  padding: clamp(2rem, 3vw, 2.5rem) 1.5rem 2rem;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 10px 30px -10px rgba(5, 15, 46, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 .hm-why li:hover {
-  transform: translateY(-3px);
-  border-color: rgba(5, 15, 46, 0.25);
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px -12px rgba(5, 15, 46, 0.18);
+  border-color: rgba(5, 15, 46, 0.3);
 }
 .hm-why__n {
-  display: block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   font-family: var(--f-mono);
-  font-size: 0.8rem;
-  color: var(--amber-dk);
+  font-size: 0.82rem;
   font-weight: 700;
-  margin-bottom: 0.7rem;
+  color: #050f2e;
+  background: rgba(5, 15, 46, 0.08);
+  border: 1px solid rgba(5, 15, 46, 0.1);
+  border-radius: 999px;
+  padding: 0.25rem 0.8rem;
+  margin-bottom: 1.2rem;
+  letter-spacing: 0.05em;
 }
 .hm-why h3 {
-  font-size: 1.25rem;
-  margin: 0 0 0.4rem;
+  min-height: 2.8em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--f-brand);
+  font-size: clamp(1.15rem, 1.4vw, 1.3rem);
+  font-weight: 700;
+  color: #050f2e;
+  line-height: 1.28;
+  margin: 0 0 0.65rem;
+  text-align: center;
 }
 .hm-why p {
-  color: rgba(5, 15, 46, 0.8);
+  color: rgba(5, 15, 46, 0.85);
   margin: 0 auto;
-  font-size: 0.98rem;
-  max-width: 22ch !important;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  max-width: 24ch !important;
+  text-align: center;
+}
+
+@media (max-width: 1024px) {
+  .hm-why {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+}
+@media (max-width: 640px) {
+  .hm-why {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .hm-why h3 {
+    min-height: auto;
+  }
 }
 
 /* ---------- Final CTA ---------- */

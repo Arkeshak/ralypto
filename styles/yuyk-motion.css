@@ -404,7 +404,8 @@ body[data-theme="dark"] {
 
 /* 3. Word-by-Word Scroll Reveal (.yk-word) */
 .yk-word-block {
-  display: inline;
+  display: block;
+  width: 100%;
 }
 
 .yk-word {
