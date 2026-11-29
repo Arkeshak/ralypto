@@ -43,37 +43,85 @@ body {
 }
 
 body[data-theme="navy"] .nav,
-body:has(.pd) .nav {
+.nav--products {
   background: #050f2e !important;
-  border-bottom-color: rgba(232, 236, 248, 0.12) !important;
+  border-bottom: 1px solid rgba(232, 236, 248, 0.12) !important;
   color: #ffffff !important;
 }
 body[data-theme="navy"] .nav .wordmark__logo--dark,
-body:has(.pd) .nav .wordmark__logo--dark {
+.nav--products .wordmark__logo--dark {
   display: none !important;
 }
 body[data-theme="navy"] .nav .wordmark__logo--light,
-body:has(.pd) .nav .wordmark__logo--light {
+.nav--products .wordmark__logo--light {
   display: inline-block !important;
 }
 body[data-theme="navy"] .nav__links a:not(.nav__cta),
-body:has(.pd) .nav__links a:not(.nav__cta) {
-  color: #e8ecf8;
+.nav--products .nav__links a:not(.nav__cta) {
+  color: #e8ecf8 !important;
   text-decoration: none !important;
   border-bottom: none !important;
 }
 body[data-theme="navy"] .nav__links a:not(.nav__cta):hover,
-body:has(.pd) .nav__links a:not(.nav__cta):hover,
+.nav--products .nav__links a:not(.nav__cta):hover,
 body[data-theme="navy"] .nav__links a:not(.nav__cta)[aria-current="page"],
-body:has(.pd) .nav__links a:not(.nav__cta)[aria-current="page"] {
+.nav--products .nav__links a:not(.nav__cta)[aria-current="page"] {
   color: #ffaf0d !important;
   text-decoration: none !important;
   border-bottom: none !important;
 }
 body[data-theme="navy"] .nav__btn,
-body:has(.pd) .nav__btn {
+.nav--products .nav__btn {
   border-color: rgba(232, 236, 248, 0.25);
   color: #ffffff;
+}
+
+/* Software Lab (Terminal Dark) */
+.nav--software {
+  background: #0d0b06 !important;
+  border-bottom: 1px solid rgba(255, 175, 13, 0.25) !important;
+  color: #eed9a4 !important;
+}
+.nav--software .wordmark__logo--dark {
+  display: none !important;
+}
+.nav--software .wordmark__logo--light {
+  display: inline-block !important;
+}
+.nav--software .nav__links a:not(.nav__cta) {
+  color: #eed9a4 !important;
+  text-decoration: none !important;
+  border-bottom: none !important;
+}
+.nav--software .nav__links a:not(.nav__cta):hover,
+.nav--software .nav__links a:not(.nav__cta)[aria-current="page"] {
+  color: #ffaf0d !important;
+  text-decoration: none !important;
+  border-bottom: none !important;
+}
+
+/* Hardware Lab (Deep Blueprint Dark) */
+.nav--hardware {
+  background: #040816 !important;
+  border-bottom: 1px solid rgba(91, 140, 255, 0.25) !important;
+  color: #e8ecf8 !important;
+}
+.nav--hardware .wordmark__logo--dark {
+  display: none !important;
+}
+.nav--hardware .wordmark__logo--light {
+  display: inline-block !important;
+}
+.nav--hardware .nav__links a:not(.nav__cta) {
+  color: #e8ecf8 !important;
+  text-decoration: none !important;
+  border-bottom: none !important;
+}
+.nav--hardware .nav__links a:not(.nav__cta):hover,
+.nav--hardware .nav__links a:not(.nav__cta)[aria-current="page"] {
+  color: #ffaf0d !important;
+  text-decoration: none !important;
+  border-bottom: none !important;
 }
 
 body[data-theme="dark"] .nav {
@@ -88,7 +136,7 @@ body[data-theme="dark"] .nav .wordmark__logo--light {
   display: inline-block !important;
 }
 body[data-theme="dark"] .nav__links a:not(.nav__cta) {
-  color: #e8ecf8;
+  color: #e8ecf8 !important;
   text-decoration: none !important;
   border-bottom: none !important;
 }
@@ -105,7 +153,7 @@ body[data-theme="dark"] .nav__btn {
 
 body[data-theme="amber"] .nav {
   background: #ffaf0d !important;
-  border-bottom-color: rgba(5, 15, 46, 0.14) !important;
+  border-bottom: 1px solid rgba(5, 15, 46, 0.14) !important;
   color: #050f2e !important;
 }
 body[data-theme="amber"] .nav .wordmark__logo--dark {
@@ -115,7 +163,7 @@ body[data-theme="amber"] .nav .wordmark__logo--light {
   display: none !important;
 }
 body[data-theme="amber"] .nav__links a:not(.nav__cta) {
-  color: #050f2e;
+  color: #050f2e !important;
   text-decoration: none !important;
   border-bottom: none !important;
 }
@@ -126,25 +174,47 @@ body[data-theme="amber"] .nav__links a:not(.nav__cta)[aria-current="page"] {
   border-bottom: none !important;
 }
 
-body[data-theme="light"] .nav {
+body[data-theme="light"] .nav,
+.nav--creative,
+.nav--brand,
+.nav--home {
   background: rgba(251, 251, 253, 0.92) !important;
-  border-bottom-color: rgba(5, 15, 46, 0.1) !important;
+  border-bottom: 1px solid rgba(5, 15, 46, 0.1) !important;
   color: #050f2e !important;
 }
-body[data-theme="light"] .nav .wordmark__logo--dark {
+body[data-theme="light"] .nav .wordmark__logo--dark,
+.nav--creative .wordmark__logo--dark,
+.nav--brand .wordmark__logo--dark,
+.nav--home .wordmark__logo--dark {
   display: inline-block !important;
 }
-body[data-theme="light"] .nav .wordmark__logo--light {
+body[data-theme="light"] .nav .wordmark__logo--light,
+.nav--creative .wordmark__logo--light,
+.nav--brand .wordmark__logo--light,
+.nav--home .wordmark__logo--light {
   display: none !important;
 }
-body[data-theme="light"] .nav__links a:not(.nav__cta) {
+body[data-theme="light"] .nav__links a:not(.nav__cta),
+.nav--creative .nav__links a:not(.nav__cta),
+.nav--brand .nav__links a:not(.nav__cta),
+.nav--home .nav__links a:not(.nav__cta) {
   color: #050f2e !important;
   text-decoration: none !important;
   border-bottom: none !important;
 }
 body[data-theme="light"] .nav__links a:not(.nav__cta):hover,
-body[data-theme="light"] .nav__links a:not(.nav__cta)[aria-current="page"] {
+.nav--creative .nav__links a:not(.nav__cta):hover,
+.nav--brand .nav__links a:not(.nav__cta):hover,
+.nav--home .nav__links a:not(.nav__cta):hover {
   color: #ffaf0d !important;
+  text-decoration: none !important;
+  border-bottom: none !important;
+}
+body[data-theme="light"] .nav__links a:not(.nav__cta)[aria-current="page"],
+.nav--creative .nav__links a:not(.nav__cta)[aria-current="page"],
+.nav--brand .nav__links a:not(.nav__cta)[aria-current="page"],
+.nav--home .nav__links a:not(.nav__cta)[aria-current="page"] {
+  color: #5b3df5 !important;
   text-decoration: none !important;
   border-bottom: none !important;
 }
@@ -201,46 +271,93 @@ body[data-theme="dark"] {
   --paper: #03081a;
 }
 
-/* Ensure guaranteed high contrast inside sections */
-body[data-theme="navy"] .hm h2,
-body[data-theme="navy"] .hm h3,
-.hm-section--navy h2,
-.hm-section--navy h3 {
-  color: #ffffff;
+/* Ensure guaranteed high contrast inside sections and cards */
+.hm-card {
+  background: #ffffff !important;
+  border: 1px solid rgba(5, 15, 46, 0.12) !important;
 }
-body[data-theme="navy"] .hm-head p,
-.hm-section--navy .hm-head p {
-  color: #9aa6c8;
-}
-
-body[data-theme="dark"] .hm h2,
-body[data-theme="dark"] .hm h3 {
-  color: #ffffff;
-}
-body[data-theme="dark"] .hm-head p {
-  color: #8895b8;
-}
-
-body[data-theme="amber"] .hm h2,
-body[data-theme="amber"] .hm h3,
-.hm-section--amber h2,
-.hm-section--amber h3 {
+.hm-card h3 {
   color: #050f2e !important;
 }
-body[data-theme="amber"] .hm-head p,
-.hm-section--amber .hm-head p {
-  color: rgba(5, 15, 46, 0.82) !important;
+.hm-card__body > p {
+  color: #3b4559 !important;
+}
+.hm-points {
+  color: #55627e !important;
+}
+.hm-points li {
+  color: #55627e !important;
+}
+.hm-textlink {
+  color: #5b3df5 !important;
 }
 
-body[data-theme="light"] .hm h2,
-body[data-theme="light"] .hm h3,
-#services h2,
-#services h3 {
+#services {
+  background: var(--paper, #fbfbfd);
   color: #050f2e !important;
 }
-body[data-theme="light"] .hm-head p,
+#services .hm-head h2 {
+  color: #050f2e !important;
+}
 #services .hm-head p {
   color: #55627e !important;
+}
+
+.hm-section--navy {
+  background: radial-gradient(ellipse at 50% 0%, #0f2160 0%, #050f2e 55%, #02071a 100%) !important;
+  color: #ffffff !important;
+}
+.hm-section--navy h2,
+.hm-section--navy h3 {
+  color: #ffffff !important;
+}
+.hm-section--navy p,
+.hm-section--navy .hm-head p,
+.hm-section--navy .hm-lead {
+  color: #e8ecf8 !important;
+}
+.hm-section--navy .hm-price {
+  color: #ffaf0d !important;
+}
+
+.hm-section--amber {
+  background: #ffaf0d !important;
+  color: #050f2e !important;
+}
+.hm-section--amber h2,
+.hm-section--amber h3,
+.hm-section--amber .hm-why h3,
+.hm-section--amber .hm-why__statement,
+.hm-section--amber .hm-why__n {
+  color: #050f2e !important;
+}
+.hm-section--amber p,
+.hm-section--amber .hm-head p,
+.hm-section--amber .hm-why p {
+  color: rgba(5, 15, 46, 0.85) !important;
+}
+
+.yk-hscroll {
+  background: #03081a !important;
+  color: #ffffff !important;
+}
+.yk-hscroll h2,
+.yk-hscroll h3,
+.yk-hscroll .yk-card__title {
+  color: #ffffff !important;
+}
+.yk-hscroll p,
+.yk-hscroll .yk-card__desc {
+  color: #9aa6c8 !important;
+}
+
+.yk-console-sec {
+  background: #050f2e !important;
+  color: #ffffff !important;
+}
+.yk-console-sec h2,
+.yk-console-sec h3 {
+  color: #ffffff !important;
 }
 
 /* 2. Line Roll-up Entrance Animation (.ln > span) */

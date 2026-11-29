@@ -748,34 +748,6 @@
   width: 10px;
   height: 6px;
 }
-.nav__menu {
-  border: 1px solid var(--line);
-  border-top: 0;
-  background: #fff;
-  padding: 1rem;
-  border-radius: 0 0 var(--r) var(--r);
-  box-shadow: 0 20px 40px -10px rgba(5, 15, 46, 0.15);
-}
-.nav__menu li {
-  margin: 0;
-}
-.nav__menu a {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.6rem 0.8rem;
-  border-radius: 10px;
-  font-size: 0.92rem;
-  font-weight: 500;
-  color: var(--ink);
-  text-decoration: none;
-}
-.nav__menu a:hover {
-  background: rgba(91, 61, 245, 0.06);
-  color: var(--violet);
-}
-.nav__menu b { color: var(--ink); }
-.nav__menu small { color: var(--muted); font-size: 0.78rem; font-weight: 400; }
 
 /* ---------- Footer (professional polish) ---------- */
 .footer {

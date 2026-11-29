@@ -9,7 +9,9 @@ export default function Nav() {
   const [open, setOpen] = useState(false);
   const [dd, setDd] = useState(false);
   const ddRef = useRef<HTMLDivElement>(null);
-  const zone = labOrder.find((id) => path.startsWith(labs[id].path)) ?? (path === "/" ? "home" : "brand");
+  const zone = path.startsWith("/products")
+    ? "products"
+    : labOrder.find((id) => path.startsWith(labs[id].path)) ?? (path === "/" ? "home" : "brand");
   const inServices = labOrder.some((id) => path.startsWith(labs[id].path));
 
   const before = [{ href: "/", label: "Home" }];
