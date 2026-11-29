@@ -60,20 +60,35 @@ export function TiltCard({ children, tilt = 5 }: { children: ReactNode; tilt?: n
   );
 }
 
-/** Stat strip: numbers count up when scrolled into view. */
-export function Stats({ items }: { items: { n: number; label: string; suffix?: string }[] }) {
+/** Stat cards: animated numbers in polished interactive cards. */
+export function Stats({
+  items,
+}: {
+  items: { n: number; label: string; suffix?: string; desc?: string }[];
+}) {
+  const icons = ["</>", "✦", "⬡"];
+  const iconVariants = ["software", "creative", "hardware"];
+
   return (
-    <ul className="hm-stats">
+    <div className="hm-stats">
       {items.map((s, i) => (
-        <li key={s.label}>
-          <b>
-            <CountingNumber number={s.n} inView inViewOnce delay={i * 120} className="hm-num" />
-            {s.suffix}
-          </b>
-          <span>{s.label}</span>
-        </li>
+        <TiltCard key={s.label} tilt={3}>
+          <article className="hm-stat-card" data-reveal style={{ transitionDelay: `${i * 0.08}s` }}>
+            <div className="hm-stat-card__top">
+              <span className={`hm-stat-icon hm-stat-icon--${iconVariants[i % 3]}`} aria-hidden="true">
+                {icons[i % 3]}
+              </span>
+            </div>
+            <div className="hm-stat-card__val">
+              <CountingNumber number={s.n} inView inViewOnce delay={i * 120} className="hm-num" />
+              {s.suffix && <span className="hm-stat-card__suffix">{s.suffix}</span>}
+            </div>
+            <h3 className="hm-stat-card__label">{s.label}</h3>
+            {s.desc && <p className="hm-stat-card__desc">{s.desc}</p>}
+          </article>
+        </TiltCard>
       ))}
-    </ul>
+    </div>
   );
 }
 

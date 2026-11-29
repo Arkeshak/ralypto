@@ -86,9 +86,9 @@ export default function Home() {
       <section className="hm-statsband" data-theme="light" aria-label="Ralypto at a glance">
         <div className="hm-wrap">
           <Stats items={[
-            { n: 3, label: "Divisions" },
-            { n: 9, label: "Core services" },
-            { n: projects.length, label: "Projects delivered", suffix: "+" },
+            { n: 3, label: "Divisions", desc: "Software Lab, Creative Studio & Hardware Lab in sync." },
+            { n: 9, label: "Core services", desc: "End-to-end capabilities from code & AI to IoT devices." },
+            { n: projects.length, label: "Projects delivered", suffix: "+", desc: "Proven solutions shipped for ambitious businesses." },
           ]} />
         </div>
       </section>
