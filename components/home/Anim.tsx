@@ -80,7 +80,7 @@ export function Stats({
               </span>
             </div>
             <div className="hm-stat-card__val">
-              <CountingNumber number={s.n} inView inViewOnce delay={i * 120} className="hm-num" />
+              <CountingNumber number={s.n} padStart={false} inView inViewOnce delay={i * 120} className="hm-num" />
               {s.suffix && <span className="hm-stat-card__suffix">{s.suffix}</span>}
             </div>
             <h3 className="hm-stat-card__label">{s.label}</h3>
