@@ -46,6 +46,13 @@ const work = ["shop-erp", "cafe-brand", "pump-controller", "tea-leaf-plucking-ro
   .map((s) => getProject(s))
   .filter((p): p is NonNullable<typeof p> => Boolean(p));
 
+/* Map each lab to a representative real project image for the card preview. */
+const labPreviewImages: Record<LabId, string> = {
+  software: "/work/shop-erp-dashboard.png",
+  creative: "/work/cafe-brand-identity.png",
+  hardware: "/work/pump-controller.jpg",
+};
+
 export default function Home() {
   return (
     <div className="hm">
@@ -59,7 +66,7 @@ export default function Home() {
           <h1 id="hm-h1" aria-label="We code it. We design it. We build it.">
             {["We code it.", "We design it.", "We build it."].map((line, i) => (
               <span key={line} className={`hm-line ln${i === 2 ? " hm-line--grad" : ""}`} aria-hidden="true">
-                <span style={{ transitionDelay: `${0.12 + i * 0.14}s` }}>{line}</span>
+                <span style={{ animationDelay: `${0.12 + i * 0.16}s`, transitionDelay: `${0.12 + i * 0.16}s` }}>{line}</span>
               </span>
             ))}
           </h1>
@@ -70,7 +77,7 @@ export default function Home() {
             </p>
             <div className="hm-actions">
               <Pull><a href="#services" className="hm-btn hm-btn--navy">Explore Our Services</a></Pull>
-              <Link href="/contact" className="hm-textlink">Let&apos;s Work Together <span aria-hidden="true">›</span></Link>
+              <Link href="/contact" className="hm-btn hm-btn--amber">Start a Project</Link>
             </div>
             <ul className="hm-labs" aria-label="Our three divisions">
               <li><Link href="/software"><b aria-hidden="true">{"</>"}</b>Software Lab</Link></li>
@@ -82,7 +89,7 @@ export default function Home() {
       </HeroSpotlight>
 
       {/* Stats */}
-      <section className="hm-statsband" aria-label="Ralypto at a glance">
+      <section className="hm-statsband" data-theme="light" aria-label="Ralypto at a glance">
         <div className="hm-wrap">
           <Stats items={[
             { n: 3, label: "Divisions" },
@@ -96,15 +103,16 @@ export default function Home() {
       <Marquee speed={26} />
 
       {/* 2. What we do (Services) */}
-      <section id="services" className="hm-section" data-theme="navy" aria-labelledby="hm-what">
+      <section id="services" className="hm-section" data-theme="light" aria-labelledby="hm-what">
         <div className="hm-wrap">
           <header className="hm-head" data-reveal>
             <h2 id="hm-what">What we do.</h2>
-            <p>Three divisions. One studio.</p>
+            <p>Three divisions. One studio. Every capability under one roof.</p>
           </header>
           <div className="hm-cards hm-cards--3">
             {divisions.map((d, i) => {
               const lab = labs[d.id];
+              const previewImg = labPreviewImages[d.id];
               return (
                 <div key={d.id} data-reveal style={{ transitionDelay: `${i * 0.1}s` }}>
                   <TiltCard><article className={`hm-card hm-card--${d.id}`}>
@@ -119,7 +127,7 @@ export default function Home() {
                       </Link>
                     </div>
                     <Link href={lab.path} className="hm-card__media" tabIndex={-1} aria-hidden="true">
-                      <LabPreview id={d.id} />
+                      <img src={previewImg} alt={`${lab.name} work`} width={640} height={400} loading="lazy" decoding="async" />
                     </Link>
                   </article></TiltCard>
                 </div>
@@ -134,13 +142,13 @@ export default function Home() {
         <ChipiTeaser />
       </section>
 
-      {/* 4. Why Ralypto (Signature Amber Section with Statement Word Reveal) */}
-      <section className="hm-section hm-section--amber" data-theme="navy" aria-labelledby="hm-why">
+      {/* 4. Why Ralypto */}
+      <section className="hm-section hm-section--amber" data-theme="amber" aria-labelledby="hm-why">
         <div className="hm-wrap">
           <header className="hm-head" data-reveal>
-            <h2 id="hm-why" style={{ color: "#050f2e" }}>Why Ralypto.</h2>
+            <h2 id="hm-why">Why Ralypto.</h2>
           </header>
-          
+
           <TextReveal
             as="p"
             className="hm-why__statement"
@@ -169,7 +177,7 @@ export default function Home() {
       <Marquee reverse speed={32} />
 
       {/* 6. Final CTA */}
-      <section className="hm-cta" data-theme="navy" aria-labelledby="hm-cta-h">
+      <section className="hm-cta" data-theme="light" aria-labelledby="hm-cta-h">
         <div className="hm-wrap">
           <h2 id="hm-cta-h">Have an idea? Let&apos;s build it together.</h2>
           <p>Whether you need software, creative services, or innovative hardware, let&apos;s make it happen.</p>

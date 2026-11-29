@@ -12,24 +12,24 @@
   list-style: none; margin: 0; padding: .5rem;
   position: absolute; top: calc(100% - 6px); left: 50%; min-width: 250px;
   transform: translate(-50%, 6px); opacity: 0; visibility: hidden;
-  background: rgba(255, 255, 255, .92); color: #1d1d1f; border: 1px solid rgba(0, 0, 0, .08);
+  background: rgba(255, 255, 255, .98); color: #050f2e; border: 1px solid rgba(5, 15, 46, .12);
   -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
-  border-radius: 18px; box-shadow: 0 20px 40px -12px rgba(5, 15, 46, .3);
+  border-radius: 18px; box-shadow: 0 20px 48px -12px rgba(5, 15, 46, .25);
   transition: opacity .18s ease, transform .18s ease, visibility .18s;
   z-index: 60;
 }
 .nav__links .nav__menu a {
   display: flex; align-items: center; gap: .8rem; width: 100%; opacity: 1;
-  padding: .7rem .85rem; border-radius: 12px; border-bottom: 0; color: inherit; font-size: .95rem;
+  padding: .7rem .85rem; border-radius: 12px; border-bottom: 0; color: #050f2e !important; font-size: .95rem;
 }
 .nav__links .nav__menu a:hover,
-.nav__links .nav__menu a:focus-visible { background: rgba(5, 15, 46, .06); border-bottom: 0; outline: none; }
+.nav__links .nav__menu a:focus-visible { background: rgba(91, 61, 245, .08); color: #5b3df5 !important; border-bottom: 0; outline: none; }
 .nav__links .nav__menu a[aria-current="page"] { background: rgba(255, 175, 13, .2); }
 .nav__menu i { width: .7rem; height: .7rem; border-radius: 50%; flex: none; background: #ffaf0d; }
 .nav__menu a[data-lab="creative"] i { background: var(--cr-pink); }
 .nav__menu a[data-lab="hardware"] i { background: #1c4ba0; }
-.nav__menu b { display: block; font-weight: 600; }
-.nav__menu small { display: block; font-size: .8rem; opacity: .6; }
+.nav__menu b { display: block; font-weight: 600; color: #050f2e !important; }
+.nav__menu small { display: block; font-size: .8rem; color: #55627e !important; opacity: 1 !important; }
 
 .nav__dd.is-open .nav__menu { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
 @media (hover: hover) and (min-width: 861px) {
@@ -37,10 +37,59 @@
   .nav__dd:hover .nav__dd-btn svg, .nav__dd:focus-within .nav__dd-btn svg { transform: rotate(180deg); }
 }
 
-/* Lab pages have dark nav bars: keep the panel dark there. */
-.nav--software .nav__menu, .nav--hardware .nav__menu { background: rgba(5, 15, 46, .95); color: #e8ecf8; border-color: rgba(255, 175, 13, .35); }
-.nav--software .nav__links .nav__menu a:hover, .nav--hardware .nav__links .nav__menu a:hover,
-.nav--software .nav__links .nav__menu a:focus-visible, .nav--hardware .nav__links .nav__menu a:focus-visible { background: rgba(255, 175, 13, .14); }
+/* Dark theme and Lab pages: keep the dropdown panel dark with high contrast text. */
+body[data-theme="navy"] .nav__menu,
+body[data-theme="dark"] .nav__menu,
+body:has(.pd) .nav__menu,
+.nav--software .nav__menu,
+.nav--hardware .nav__menu {
+  background: #091538 !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 175, 13, .35) !important;
+  box-shadow: 0 24px 50px -10px rgba(0, 0, 0, .5) !important;
+}
+body[data-theme="navy"] .nav__links .nav__menu a,
+body[data-theme="dark"] .nav__links .nav__menu a,
+body:has(.pd) .nav__links .nav__menu a,
+.nav--software .nav__links .nav__menu a,
+.nav--hardware .nav__links .nav__menu a {
+  color: #ffffff !important;
+}
+body[data-theme="navy"] .nav__links .nav__menu b,
+body[data-theme="dark"] .nav__links .nav__menu b,
+body:has(.pd) .nav__links .nav__menu b,
+.nav--software .nav__links .nav__menu b,
+.nav--hardware .nav__links .nav__menu b {
+  color: #ffffff !important;
+}
+body[data-theme="navy"] .nav__links .nav__menu small,
+body[data-theme="dark"] .nav__links .nav__menu small,
+body:has(.pd) .nav__links .nav__menu small,
+.nav--software .nav__links .nav__menu small,
+.nav--hardware .nav__links .nav__menu small {
+  color: #9aa6c8 !important;
+  opacity: 1 !important;
+}
+body[data-theme="navy"] .nav__links .nav__menu a:hover,
+body[data-theme="dark"] .nav__links .nav__menu a:hover,
+body:has(.pd) .nav__links .nav__menu a:hover,
+.nav--software .nav__links .nav__menu a:hover,
+.nav--hardware .nav__links .nav__menu a:hover,
+body[data-theme="navy"] .nav__links .nav__menu a:focus-visible,
+body[data-theme="dark"] .nav__links .nav__menu a:focus-visible,
+body:has(.pd) .nav__links .nav__menu a:focus-visible,
+.nav--software .nav__links .nav__menu a:focus-visible,
+.nav--hardware .nav__links .nav__menu a:focus-visible {
+  background: rgba(255, 175, 13, .16) !important;
+  color: #ffaf0d !important;
+}
+body[data-theme="navy"] .nav__links .nav__menu a:hover b,
+body[data-theme="dark"] .nav__links .nav__menu a:hover b,
+body:has(.pd) .nav__links .nav__menu a:hover b,
+.nav--software .nav__links .nav__menu a:hover b,
+.nav--hardware .nav__links .nav__menu a:hover b {
+  color: #ffaf0d !important;
+}
 
 @media (max-width: 860px) {
   .nav__dd { flex-wrap: wrap; height: auto; width: 100%; }
