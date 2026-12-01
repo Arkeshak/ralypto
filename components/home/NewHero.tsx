@@ -17,7 +17,11 @@ import RobotArm from "@/components/RobotArm";
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
-const LINES = ["We code it.", "We design it.", "We build it."];
+const LINES: { pre: string; verb: string; post: string }[] = [
+  { pre: "We ", verb: "code", post: " it." },
+  { pre: "We ", verb: "design", post: " it." },
+  { pre: "We ", verb: "build", post: " it." },
+];
 
 const copy: Variants = {
   hidden: {},
@@ -45,10 +49,8 @@ export default function NewHero() {
   /* Layers drift at different depths while the mouse moves. */
   const mainX = useTransform(sx, (v) => v * 10);
   const mainY = useTransform(sy, (v) => v * 8);
-  const floatX = useTransform(sx, (v) => v * -22);
-  const floatY = useTransform(sy, (v) => v * -18);
-  const chipX = useTransform(sx, (v) => v * 26);
-  const chipY = useTransform(sy, (v) => v * 20);
+  const floatX = useTransform(sx, (v) => v * -14);
+  const floatY = useTransform(sy, (v) => v * -12);
 
   /* The whole hero gently lifts away on scroll. */
   const { scrollYProgress } = useScroll({
@@ -78,9 +80,24 @@ export default function NewHero() {
           </motion.p>
           <h1 id="nh-h1">
             {LINES.map((line, i) => (
-              <span key={line} className="nh-line" aria-label={line}>
-                <motion.span variants={rise} aria-hidden="true" className={i === 2 ? "nh-line__mark" : undefined}>
-                  {line}
+              <span key={line.verb} className="nh-line" aria-label={`${line.pre}${line.verb}${line.post}`}>
+                <motion.span variants={rise} aria-hidden="true">
+                  {line.pre}
+                  <span className="nh-verb">
+                    {reduce ? (
+                      <span className="nh-verb__bg nh-verb__bg--static" aria-hidden="true" />
+                    ) : (
+                      <motion.span
+                        className="nh-verb__bg"
+                        aria-hidden="true"
+                        initial={{ scaleX: 0 }}
+                        animate={{ scaleX: 1 }}
+                        transition={{ duration: 0.55, delay: 0.6 + i * 0.14, ease: EASE }}
+                      />
+                    )}
+                    <span className="nh-verb__text">{line.verb}</span>
+                  </span>
+                  {line.post}
                 </motion.span>
               </span>
             ))}
@@ -105,8 +122,8 @@ export default function NewHero() {
         </motion.div>
 
         <motion.div
-          initial={reduce ? false : { opacity: 0, y: 40, rotate: 1.5 }}
-          animate={{ opacity: 1, y: 0, rotate: 0 }}
+          initial={reduce ? false : { opacity: 0, y: 36 }}
+          animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.35, ease: EASE }}
           className="nh-visual"
           onPointerMove={parallax}
@@ -117,26 +134,32 @@ export default function NewHero() {
           </motion.div>
           <motion.div
             style={reduce ? undefined : { x: floatX, y: floatY }}
-            initial={reduce ? false : { opacity: 0, y: 30, rotate: 6 }}
-            animate={{ opacity: 1, y: 0, rotate: 3 }}
-            transition={{ duration: 0.9, delay: 0.65, ease: EASE }}
-            className="nh-shot nh-shot--float nh-float-a"
+            initial={reduce ? false : { opacity: 0, y: 28 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.6, ease: EASE }}
+            className="nh-minis"
             aria-hidden="true"
           >
-            <div className="nh-shot__body"><CreativeHeroPreview /></div>
-            <span className="nh-tag">✦ Brand shipped</span>
+            <div className="nh-shot nh-mini">
+              <span className="nh-mini__label">creative — reel.mp4</span>
+              <div className="nh-shot__body nh-mini__body"><CreativeHeroPreview /></div>
+              <span className="nh-tag">✦ Brand shipped</span>
+            </div>
+            <div className="nh-shot nh-mini">
+              <span className="nh-mini__label">hardware — arm.dxf</span>
+              <div className="nh-shot__body nh-shot__body--hw nh-mini__body"><RobotArm /></div>
+              <span className="nh-tag nh-tag--live"><i />IoT · Online</span>
+            </div>
           </motion.div>
-          <motion.div
-            style={reduce ? undefined : { x: chipX, y: chipY }}
-            initial={reduce ? false : { opacity: 0, y: 30, rotate: -6 }}
-            animate={{ opacity: 1, y: 0, rotate: -2 }}
-            transition={{ duration: 0.9, delay: 0.8, ease: EASE }}
-            className="nh-shot nh-shot--chip nh-float-b"
-            aria-hidden="true"
-          >
-            <div className="nh-shot__body nh-shot__body--hw"><RobotArm /></div>
-            <span className="nh-tag nh-tag--live"><i />IoT · Online</span>
-          </motion.div>
+          <span className="nh-stamp" aria-hidden="true">
+            <svg viewBox="0 0 100 100">
+              <path id="nhStampPath" d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" fill="none" />
+              <text fontSize="10.5" fontWeight="700" letterSpacing="2.4">
+                <textPath href="#nhStampPath">CODE · DESIGN · BUILD ·</textPath>
+              </text>
+            </svg>
+            <b>✦</b>
+          </span>
         </motion.div>
       </motion.div>
 
