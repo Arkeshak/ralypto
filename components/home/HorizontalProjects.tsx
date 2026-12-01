@@ -212,9 +212,10 @@ export default function HorizontalProjects({ projects }: HorizontalProjectsProps
 
         <div ref={viewportRef} className="yk-hscroll__track-viewport">
           <div ref={trackRef} className="yk-hscroll__track">
-            {projects.map((p) => {
+            {projects.map((p, idx) => {
               const labName = labs[p.labs[0]]?.name || "Ralypto Studio";
               const img = p.images?.[0] || "/work/digital-product-bg.jpg";
+              const webp = img.replace(/\.(png|jpe?g)$/i, ".webp");
 
               return (
                 <article key={p.slug} className="yk-hcard">
@@ -224,14 +225,18 @@ export default function HorizontalProjects({ projects }: HorizontalProjectsProps
                     tabIndex={-1}
                     aria-hidden="true"
                   >
-                    <img
-                      src={img}
-                      alt={p.title}
-                      width={640}
-                      height={400}
-                      loading="lazy"
-                      decoding="async"
-                    />
+                    <picture>
+                      {webp !== img && <source srcSet={webp} type="image/webp" />}
+                      <img
+                        src={img}
+                        alt={p.title}
+                        width={640}
+                        height={400}
+                        loading="eager"
+                        fetchPriority={idx < 3 ? "high" : "auto"}
+                        decoding="async"
+                      />
+                    </picture>
                   </Link>
                   <div className="yk-hcard__body">
                     <span className="yk-hcard__tag">{labName}</span>

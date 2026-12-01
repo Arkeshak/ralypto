@@ -19,17 +19,22 @@ export default function ProductImage({ src, alt, priority }: { src: string; alt:
       </div>
     );
   }
+  const webpSrc = /\.(png|jpe?g)$/i.test(src) ? src.replace(/\.(png|jpe?g)$/i, ".webp") : null;
   return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      ref={ref}
-      src={src}
-      alt={alt}
-      width={900}
-      height={900}
-      loading={priority ? "eager" : "lazy"}
-      decoding="async"
-      onError={() => setFailed(true)}
-    />
+    <picture>
+      {webpSrc && <source srcSet={webpSrc} type="image/webp" />}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        ref={ref}
+        src={src}
+        alt={alt}
+        width={900}
+        height={900}
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : "auto"}
+        decoding="async"
+        onError={() => setFailed(true)}
+      />
+    </picture>
   );
 }

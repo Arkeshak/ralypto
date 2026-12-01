@@ -21,12 +21,16 @@ export default function ProjectCard({ p }: { p: Project }) {
       {/* 1. Dedicated Media / Preview Window */}
       <div className="pcard__media">
         {hasImage ? (
-          <img
-            src={p.images![0]}
-            alt={p.title}
-            className="pcard__img"
-            loading="lazy"
-          />
+          <picture>
+            <source srcSet={p.images![0].replace(/\.(png|jpe?g)$/i, ".webp")} type="image/webp" />
+            <img
+              src={p.images![0]}
+              alt={p.title}
+              className="pcard__img"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
         ) : (
           <div className="pcard__placeholder" aria-hidden="true">
             {primaryLab === "software" && (

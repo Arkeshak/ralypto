@@ -55,7 +55,10 @@ export default async function CaseStudy({
       {p.images && p.images.length > 0 && (
         <div className="case__visual case__photos">
           {p.images.map((img) => (
-            <img key={img} src={img} alt={`${p.title} photograph`} />
+            <picture key={img}>
+              <source srcSet={img.replace(/\.(png|jpe?g)$/i, ".webp")} type="image/webp" />
+              <img src={img} alt={`${p.title} photograph`} loading="eager" decoding="async" />
+            </picture>
           ))}
         </div>
       )}
@@ -114,7 +117,10 @@ export default async function CaseStudy({
       {p.images && p.images.length > 0 && (
         <div className="case__gallery">
           {p.images.map((src) => (
-            <img key={src} src={src} alt={`${p.title} image`} loading="lazy" />
+            <picture key={src}>
+              <source srcSet={src.replace(/\.(png|jpe?g)$/i, ".webp")} type="image/webp" />
+              <img src={src} alt={`${p.title} image`} loading="lazy" decoding="async" />
+            </picture>
           ))}
         </div>
       )}

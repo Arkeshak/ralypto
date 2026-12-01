@@ -165,7 +165,10 @@ export default function HardwareShowcases() {
                 <div className="hw-sc-model-panel">
                   {(sc as any).photo && (
                     <div style={{ marginBottom: '1.5rem', borderRadius: '8px', overflow: 'hidden', border: '1px solid var(--hw-line)' }}>
-                      <img src={(sc as any).photo} alt={sc.title} style={{ width: '100%', display: 'block', maxHeight: '400px', objectFit: 'cover' }} />
+                      <picture>
+                        <source srcSet={((sc as any).photo as string).replace(/\.(png|jpe?g)$/i, ".webp")} type="image/webp" />
+                        <img src={(sc as any).photo} alt={sc.title} loading="lazy" decoding="async" style={{ width: '100%', display: 'block', maxHeight: '400px', objectFit: 'cover' }} />
+                      </picture>
                     </div>
                   )}
                   <div className="hw-sc-viewer-wrapper">

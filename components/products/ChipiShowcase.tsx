@@ -196,10 +196,11 @@ export default function ChipiShowcase() {
           <div className="pd-inside-diagram">
             <div className="pd-inside-diagram__frame">
               <Image
-                src="/products/chipi/inside-chipi.png"
+                src="/products/chipi/inside-chipi.webp"
                 alt="Exploded diagram of CHIPI showing Front Cover, OLED Display, Motion Sensor, ESP32 Board, and Back Cover"
                 width={1376}
                 height={768}
+                sizes="(max-width: 768px) 100vw, 900px"
                 className="pd-inside-diagram__img"
                 priority={false}
               />
@@ -238,10 +239,11 @@ export default function ChipiShowcase() {
             <div className="pd-specs-wireframe">
               <div className="pd-specs-wireframe__card">
                 <Image
-                  src="/products/chipi/chipi-dimensions.png"
+                  src="/products/chipi/chipi-dimensions.webp"
                   alt="Isometric dimension diagram of CHIPI: 32 mm width, 16 mm depth, 32 mm height"
                   width={1376}
                   height={768}
+                  sizes="(max-width: 768px) 100vw, 600px"
                   className="pd-specs-wireframe__img"
                 />
                 <div className="pd-specs-wireframe__caption">

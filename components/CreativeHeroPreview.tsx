@@ -5,35 +5,35 @@ const slides = [
   {
     title: "Brand Motion Reel",
     category: "4K Motion & Direction",
-    image: "/creative/video-showreel.jpg",
+    image: "/creative/video-showreel.webp",
     color: "#FF2E93", // Neon pink
     badge: "60 FPS • ProRes Master",
   },
   {
     title: "Aero Pods Commercial",
     category: "3D Product Visuals",
-    image: "/creative/video-earbuds.jpg",
+    image: "/creative/video-earbuds.webp",
     color: "#00F0FF", // Electric cyan
     badge: "Cinema 4D • Octane Render",
   },
   {
     title: "Volttix Identity System",
     category: "Brand Architecture",
-    image: "/creative/logo-volttix.jpg",
+    image: "/creative/logo-volttix.webp",
     color: "#FFE800", // Acid yellow
     badge: "Logo, Typography & Guidelines",
   },
   {
     title: "Streetwear Campaign",
     category: "Visual Art & Advertising",
-    image: "/creative/graphic-shoe-ad.jpg",
+    image: "/creative/graphic-shoe-ad.webp",
     color: "#A259FF", // Ultraviolet
     badge: "Art Direction & Billboard Ad",
   },
   {
     title: "Tech Innovation Launch",
     category: "Digital Performance Ad",
-    image: "/creative/ad-tech.jpg",
+    image: "/creative/ad-tech.webp",
     color: "#22E37B", // Neon lime
     badge: "High-Engagement Visuals",
   },

@@ -24,7 +24,7 @@ export const ANGLES: AngleInfo[] = [
 const FRAME_COUNT = 8;
 const WEBP_FRAMES = Array.from({ length: FRAME_COUNT }, (_, i) => `/products/chipi/chipi-360-${i}.webp`);
 const PNG_FRAMES = Array.from({ length: FRAME_COUNT }, (_, i) => `/products/chipi/chipi-360-${i}.png`);
-const FALLBACK_HERO = "/products/chipi/chipi-hero.png";
+const FALLBACK_HERO = "/products/chipi/chipi-hero.webp";
 
 const DRAG_STEP_PX = 20; // Pixels dragged per 45° angle step
 
@@ -45,34 +45,30 @@ export default function Chipi360Viewer() {
   const autoRotateIntervalRef = useRef<NodeJS.Timeout | null>(null);
   const isInteractingRef = useRef(false);
 
-  // Preload all 8 frames
+  // Preload frame 0 immediately to unblock display, then stream remaining frames in background
   useEffect(() => {
     let isCancelled = false;
-    let loadedCount = 0;
     const frames = usePng ? PNG_FRAMES : WEBP_FRAMES;
-    const imgObjects: HTMLImageElement[] = [];
 
-    frames.forEach((src) => {
+    frames.forEach((src, idx) => {
       const img = new Image();
+      img.decoding = "async";
       img.src = src;
       img.onload = () => {
         if (isCancelled) return;
-        loadedCount += 1;
-        if (loadedCount >= FRAME_COUNT) {
+        if (idx === 0) {
           setIsLoaded(true);
         }
       };
       img.onerror = () => {
         if (isCancelled) return;
         if (!usePng) {
-          // Retry with PNG fallbacks
           setUsePng(true);
-        } else {
+        } else if (idx === 0) {
           setHasFailed(true);
           setIsLoaded(true);
         }
       };
-      imgObjects.push(img);
     });
 
     return () => {
@@ -360,6 +356,7 @@ export default function Chipi360Viewer() {
             height={500}
             draggable={false}
             loading="eager"
+            fetchPriority="high"
             decoding="async"
           />
         </div>
