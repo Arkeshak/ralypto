@@ -5,7 +5,7 @@ import { team } from "@/lib/content";
 export const metadata: Metadata = {
   title: "About | Leadership",
   description:
-    "Meet the team behind Ralypto — Arkeshkar prashanthkumar, Joelmelcome Abieshake, Hithush Mohanaraja and Velerian Vinith. Software, creative design and hardware systems under one studio.",
+    "Meet the team behind Ralypto — Arkeshkar prashanthkumar, Joelmelcome Abieshake, Hithush Mohanaraja, Velerian Vinith, Harishchandran Mylvaganam and Braynkanth Thaspan Antony. Software, creative design and hardware systems under one studio.",
 };
 
 const values = [
@@ -29,7 +29,7 @@ export default function AboutPage() {
       <ScrollProgress />
       <AboutHero
         title="Three crafts, one studio."
-        text="Ralypto is built by Arkeshkar prashanthkumar, Joelmelcome Abieshake, Hithush Mohanaraja and Velerian Vinith. From production software and scalable ERPs to brand design and embedded hardware, every project gets end-to-end craft, speed, and personal accountability."
+        text="Ralypto is built by Arkeshkar prashanthkumar, Joelmelcome Abieshake, Hithush Mohanaraja, Velerian Vinith, Harishchandran Mylvaganam and Braynkanth Thaspan Antony. From production software and scalable ERPs to brand design, strategic growth, and embedded hardware, every project gets end-to-end craft, speed, and personal accountability."
       />
       <ValuesGrid values={values} />
       <Leadership team={team} />

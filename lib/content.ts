@@ -332,6 +332,36 @@ export const team: Founder[] = [
     directs: "Technical lead across projects",
     // photo: "/team/velerian.jpg" (add a real photo to /public/team, then uncomment)
   },
+  {
+    id: "chief-growth-officer",
+    name: "Harishchandran Mylvaganam",
+    role: "Chief Growth Officer (CGO)",
+    lab: "creative",
+    bio: "Chief Growth Officer at Ralypto. Drives market expansion, brand positioning, and growth strategy across all three labs to connect studio capabilities with high-impact opportunities.",
+    skills: ["Growth Strategy", "Market Expansion", "Brand Positioning", "Partnerships"],
+    links: [
+      {
+        label: "LinkedIn",
+        href: "https://www.linkedin.com/in/harishchandran-mylvaganam-91b768335",
+      },
+    ],
+    directs: "Leads Growth & Expansion",
+  },
+  {
+    id: "chief-business-development-officer",
+    name: "Braynkanth Thaspan Antony",
+    role: "Chief Business Development Officer",
+    lab: "hardware",
+    bio: "Chief Business Development Officer at Ralypto. Leads client partnerships, enterprise outreach, and strategic deals, translating business challenges into tailored studio solutions.",
+    skills: ["Business Development", "Client Partnerships", "Strategic Deals", "Enterprise Outreach"],
+    links: [
+      {
+        label: "LinkedIn",
+        href: "https://www.linkedin.com/in/braynkanth-thaspan-antony-74a636166",
+      },
+    ],
+    directs: "Leads Business Development & Partnerships",
+  },
 ];
 
 export type Visual =
