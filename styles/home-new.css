@@ -38,7 +38,12 @@
 }
 .nh-kicker--amber { color: var(--amber); }
 .nh-kicker--dark { color: rgba(5, 15, 46, 0.65); }
-.nh-kicker--center { text-align: center; }
+.nh-kicker--center {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: none;
+  text-align: center;
+}
 
 .nh-sub {
   font-size: clamp(1.02rem, 1.6vw, 1.2rem);
@@ -382,7 +387,13 @@
   color: var(--navy);
   margin: 0;
 }
-.nh-marquee--dark { background: #03081a; }
+.nh-marquee--dark {
+  background: #03081a;
+  color: #ffffff;
+}
+.nh-marquee--dark .yk-marquee__star {
+  color: #ffaf0d;
+}
 
 /* Division rows */
 .nh-rows { display: grid; gap: clamp(3rem, 7vw, 5.5rem); }
@@ -683,18 +694,24 @@
   margin: 0 auto;
   max-width: 16ch;
 }
-.nh-cta__btn { display: inline-block; margin-top: 2.4rem; }
+.nh-cta__btn {
+  display: inline-block;
+  margin: 2.2rem auto 0;
+}
 .nh-cta__small {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   align-items: center;
   gap: 0.7rem;
-  margin: 1.6rem 0 0;
+  max-width: none;
+  width: 100%;
+  margin: 1.6rem auto 0;
   font-size: 0.95rem;
   color: var(--muted);
 }
 .nh-cta__small a { color: var(--navy); font-weight: 700; text-decoration: none; }
-.nh-cta__small a:hover { color: var(--violet); text-decoration: underline; }
+.nh-cta__small a:hover { color: var(--violet); text-decoration: none; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1020px) {
