@@ -8,6 +8,7 @@ export default function Nav() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
   const [dd, setDd] = useState(false);
+  const [dismissed, setDismissed] = useState(false);
   const ddRef = useRef<HTMLDivElement>(null);
   const zone = path.startsWith("/products")
     ? "products"
@@ -24,7 +25,27 @@ export default function Nav() {
   const closeAll = () => {
     setOpen(false);
     setDd(false);
+    setDismissed(false);
   };
+
+  const closeFromDropdown = () => {
+    setOpen(false);
+    setDd(false);
+    setDismissed(true);
+    if (
+      typeof document !== "undefined" &&
+      document.activeElement instanceof HTMLElement &&
+      ddRef.current?.contains(document.activeElement)
+    ) {
+      document.activeElement.blur();
+    }
+  };
+
+  // Close the mobile menu and dropdown whenever the route changes.
+  useEffect(() => {
+    setOpen(false);
+    setDd(false);
+  }, [path]);
 
   // Close the dropdown on outside click or Escape.
   useEffect(() => {
@@ -77,6 +98,7 @@ export default function Nav() {
         className="nav__toggle"
         aria-expanded={open}
         aria-controls="nav-links"
+        aria-label={open ? "Close menu" : "Open menu"}
         onClick={() => setOpen(!open)}
       >
         {open ? "Close" : "Menu"}
@@ -84,11 +106,15 @@ export default function Nav() {
       <nav id="nav-links" className={`nav__links ${open ? "is-open" : ""}`}>
         {before.map(plain)}
 
-        <div className={`nav__dd ${dd ? "is-open" : ""}`} ref={ddRef}>
+        <div
+          className={`nav__dd ${dd ? "is-open" : ""} ${dismissed ? "is-dismissed" : ""}`}
+          ref={ddRef}
+          onMouseLeave={() => setDismissed(false)}
+        >
           <Link
             href="/#services"
             aria-current={inServices ? "page" : undefined}
-            onClick={closeAll}
+            onClick={closeFromDropdown}
           >
             Services
           </Link>
@@ -98,7 +124,10 @@ export default function Nav() {
             aria-expanded={dd}
             aria-controls="nav-services"
             aria-label="Show services menu"
-            onClick={() => setDd(!dd)}
+            onClick={() => {
+              setDismissed(false);
+              setDd((prev) => !prev);
+            }}
           >
             <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true">
               <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
@@ -111,7 +140,7 @@ export default function Nav() {
                   href={labs[id].path}
                   data-lab={id}
                   aria-current={path.startsWith(labs[id].path) ? "page" : undefined}
-                  onClick={closeAll}
+                  onClick={closeFromDropdown}
                 >
                   <i aria-hidden="true" />
                   <span>

@@ -11,11 +11,11 @@ const EASTER_EGGS: Record<string, { title: string; desc: string }> = {
   },
   code: {
     title: "Software Lab Shell Connected",
-    desc: "AI automation & enterprise workflows compiled. ⚡",
+    desc: "AI automation & enterprise workflows compiled.",
   },
   robot: {
     title: "Hardware Lab Controller Online",
-    desc: "Autonomous agricultural & IoT actuators primed. 🤖",
+    desc: "Autonomous agricultural & IoT actuators primed.",
   },
 };
 

@@ -1,37 +1,36 @@
 import Link from "next/link";
 import { labs, getProject, projects, site, LabId } from "@/lib/content";
-import HeroSpotlight from "@/components/home/HeroSpotlight";
-import ProductsPromo from "@/components/home/ProductsPromo";
-import HomeMotion from "@/components/home/HomeMotion";
+import NewHero from "@/components/home/NewHero";
+import NewStats from "@/components/home/NewStats";
 import LabPreview from "@/components/home/LabPreview";
 import ScrollTheme from "@/components/home/ScrollTheme";
 import TextReveal from "@/components/home/TextReveal";
 import Marquee from "@/components/home/Marquee";
 import HorizontalProjects from "@/components/home/HorizontalProjects";
 import InteractiveConsole from "@/components/home/InteractiveConsole";
-import { Stagger, Pull, TiltCard, Stats } from "@/components/home/Anim";
+import { ScrollBar } from "@/components/home/Anim";
+import { Reveal, StaggerIn, StaggerItem, Magnetic } from "@/components/motion/Reveal";
 
-/* Home: say who we are, show the three divisions, one product, why us, proof, one action. */
+/* Homepage: hero, divisions, stats, products, why us, console, work, CTA. */
 
-const divisions: {
-  id: LabId;
-  blurb: string;
-  points: string[];
-}[] = [
+const divisions: { id: LabId; blurb: string; points: string[]; path: string }[] = [
   {
     id: "software",
     blurb: "Intelligent software built around how your business really works.",
-    points: ["Web & Mobile Development", "Business Systems, ERP & POS", "AI Solutions & Automation"],
+    points: ["Web & mobile development", "Business systems, ERP & POS", "AI solutions & automation"],
+    path: "~/software-lab",
   },
   {
     id: "creative",
     blurb: "Brands and digital experiences that get noticed.",
-    points: ["Branding & Graphic Design", "Video Production", "Digital Marketing"],
+    points: ["Branding & graphic design", "Video production & motion", "Digital marketing"],
+    path: "~/creative-studio",
   },
   {
     id: "hardware",
     blurb: "Connected devices, designed and prototyped in-house.",
-    points: ["IoT & Embedded Systems", "Robotics & Smart Devices", "Hardware Prototyping"],
+    points: ["IoT & embedded systems", "Robotics & smart devices", "Hardware prototyping"],
+    path: "~/hardware-lab",
   },
 ];
 
@@ -42,152 +41,155 @@ const why = [
   { t: "Clients worldwide", d: "Based in Sri Lanka, working with businesses everywhere." },
 ];
 
-const work = [
-  "shop-erp",
-  "cafe-brand",
-  "pump-controller",
-  "booking-agent",
-  "tea-leaf-plucking-robot",
-  "ai-security-monitoring",
-]
+const work = ["shop-erp", "cafe-brand", "pump-controller", "booking-agent", "tea-leaf-plucking-robot", "ai-security-monitoring"]
   .map((s) => getProject(s))
   .filter((p): p is NonNullable<typeof p> => Boolean(p));
 
-
 export default function Home() {
   return (
-    <div className="hm">
-      <HomeMotion />
+    <div className="nh">
+      <ScrollBar />
       <ScrollTheme />
 
-      {/* 1. Hero */}
-      <HeroSpotlight>
-        <div className="hm-wrap hm-hero__inner">
-          <p className="hm-eyebrow">Ralypto · Sri Lanka</p>
-          <h1 id="hm-h1" aria-label="We code it. We design it. We build it.">
-            {["We code it.", "We design it.", "We build it."].map((line, i) => (
-              <span key={line} className={`hm-line ln${i === 2 ? " hm-line--grad" : ""}`} aria-hidden="true">
-                <span style={{ animationDelay: `${0.12 + i * 0.16}s`, transitionDelay: `${0.12 + i * 0.16}s` }}>{line}</span>
-              </span>
-            ))}
-          </h1>
-          <Stagger delay={450} hold={120}>
-            <p className="hm-lead">
-              We build intelligent software, creative digital experiences, and innovative
-              hardware solutions for businesses worldwide.
-            </p>
-            <div className="hm-actions">
-              <Pull><a href="#services" className="hm-btn hm-btn--navy">Explore Our Services</a></Pull>
-              <Link href="/contact" className="hm-btn hm-btn--amber">Start a Project</Link>
-            </div>
-            <ul className="hm-labs" aria-label="Our three divisions">
-              <li><Link href="/software"><b aria-hidden="true">{"</>"}</b>Software Lab</Link></li>
-              <li><Link href="/creative"><b aria-hidden="true">✦</b>Creative Studio</Link></li>
-              <li><Link href="/hardware"><b aria-hidden="true">⬡</b>Hardware Lab</Link></li>
-            </ul>
-          </Stagger>
-        </div>
-      </HeroSpotlight>
+      <NewHero />
 
-      {/* Stats */}
-      <section className="hm-statsband" data-theme="light" aria-label="Ralypto at a glance">
-        <div className="hm-wrap">
-          <Stats items={[
-            { n: 3, label: "Divisions", desc: "Software Lab, Creative Studio & Hardware Lab in sync." },
-            { n: 9, label: "Core services", desc: "End-to-end capabilities from code & AI to IoT devices." },
-            { n: projects.length, label: "Projects delivered", suffix: "+", desc: "Proven solutions shipped for ambitious businesses." },
-          ]} />
-        </div>
-      </section>
+      <div data-theme="light">
+        <Marquee speed={26} />
+      </div>
 
-      {/* Marquee Ticker 1 */}
-      <Marquee speed={26} />
-
-      {/* 2. What we do (Services) */}
-      <section id="services" className="hm-section" data-theme="light" aria-labelledby="hm-what">
-        <div className="hm-wrap">
-          <header className="hm-head" data-reveal>
-            <h2 id="hm-what">What we do.</h2>
-            <p>Three divisions. One studio. Every capability under one roof.</p>
-          </header>
-          <div className="hm-cards hm-cards--3">
+      {/* Divisions */}
+      <section id="divisions" className="nh-section" data-theme="light" aria-labelledby="nh-div-h">
+        <div className="nh-wrap">
+          <Reveal className="nh-head">
+            <p className="nh-kicker">What we do</p>
+            <h2 id="nh-div-h">Three divisions.<br />One studio.</h2>
+            <p className="nh-sub">Every capability under one roof — pick the lab that fits, or let us point you the right way.</p>
+          </Reveal>
+          <StaggerIn className="nh-rows" stagger={0.12}>
             {divisions.map((d, i) => {
               const lab = labs[d.id];
               return (
-                <div key={d.id} data-reveal style={{ transitionDelay: `${i * 0.1}s` }}>
-                  <TiltCard><article className={`hm-card hm-card--${d.id}`}>
-                    <div className="hm-card__body">
-                      <h3>{lab.name}</h3>
-                      <p>{d.blurb}</p>
-                      <ul className="hm-points">
-                        {d.points.map((p) => <li key={p}>{p}</li>)}
-                      </ul>
-                      <Link href={lab.path} className="hm-textlink" aria-label={`Explore the ${lab.name}`}>
-                        Learn more <span aria-hidden="true">›</span>
-                      </Link>
-                    </div>
-                    <Link href={lab.path} className="hm-card__media" tabIndex={-1} aria-hidden="true">
-                      <LabPreview id={d.id} />
+                <StaggerItem key={d.id} className={`nh-row${i % 2 ? " nh-row--flip" : ""}`}>
+                  <div className="nh-row__copy">
+                    <span className="nh-index" aria-hidden="true">0{i + 1}</span>
+                    <h3>{lab.name}</h3>
+                    <p className="nh-row__blurb">{d.blurb}</p>
+                    <ul className="nh-points">
+                      {d.points.map((p) => <li key={p}>{p}</li>)}
+                    </ul>
+                    <Link href={lab.path} className="nh-textlink">
+                      Explore the {lab.name} <span aria-hidden="true">→</span>
                     </Link>
-                  </article></TiltCard>
-                </div>
+                  </div>
+                  <Link href={lab.path} className="nh-row__shot" tabIndex={-1} aria-hidden="true">
+                    <span className="nh-chrome"><i /><i /><i /><em>{d.path}</em></span>
+                    <span className="nh-row__pv"><LabPreview id={d.id} /></span>
+                  </Link>
+                </StaggerItem>
               );
             })}
-          </div>
+          </StaggerIn>
         </div>
       </section>
 
-      {/* 3. Exclusive Products Promo */}
-      <section className="hm-section hm-section--navy" data-theme="navy" aria-labelledby="hm-product">
-        <ProductsPromo />
+      {/* Stats */}
+      <section className="nh-statsband" data-theme="light" aria-label="Ralypto at a glance">
+        <div className="nh-wrap">
+          <NewStats
+            items={[
+              { n: 3, label: "Divisions", desc: "Software, Creative & Hardware in sync." },
+              { n: 9, label: "Core services", desc: "From code & AI to IoT devices." },
+              { n: projects.length, suffix: "+", label: "Projects delivered", desc: "Shipped for ambitious businesses." },
+              { n: 100, suffix: "%", label: "Designed in-house", desc: "No templates, no outsourcing." },
+            ]}
+          />
+        </div>
       </section>
 
-      {/* 4. Why Ralypto */}
-      <section className="hm-section hm-section--amber" data-theme="amber" aria-labelledby="hm-why">
-        <div className="hm-wrap">
-          <header className="hm-head" data-reveal>
-            <h2 id="hm-why">Why Ralypto.</h2>
-          </header>
+      {/* Products */}
+      <section className="nh-section nh-section--tight" data-theme="navy" aria-labelledby="nh-prod-h">
+        <div className="nh-wrap">
+          <Reveal className="nh-promo">
+            <div className="nh-promo__copy">
+              <p className="nh-kicker nh-kicker--amber">Ralypto Store · Exclusive products</p>
+              <h2 id="nh-prod-h">Original hardware, engineered in-house.</h2>
+              <p className="nh-sub nh-sub--dim">
+                Smart gadgets and connected devices from the Hardware Lab — including CHIPI, our pocket companion.
+              </p>
+              <ul className="nh-promo__chips">
+                <li>Custom PCBs & firmware</li>
+                <li>Small-batch drops</li>
+                <li>Early-bird pricing</li>
+              </ul>
+              <Magnetic>
+                <Link href="/products" className="nh-btn nh-btn--amber">
+                  Explore exclusive products <span aria-hidden="true">→</span>
+                </Link>
+              </Magnetic>
+            </div>
+            <Link href="/products" className="nh-orbit" aria-label="Open the Ralypto products store">
+              <span className="nh-orbit__ring nh-orbit__ring--a" aria-hidden="true" />
+              <span className="nh-orbit__ring nh-orbit__ring--b" aria-hidden="true" />
+              <span className="nh-orbit__core" aria-hidden="true">
+                <em>Hardware Lab</em>
+                <b>CHIPI inside</b>
+                <small>New releases →</small>
+              </span>
+            </Link>
+          </Reveal>
+        </div>
+      </section>
 
+      {/* Why */}
+      <section className="nh-why" data-theme="amber" aria-labelledby="nh-why-h">
+        <div className="nh-wrap">
+          <Reveal>
+            <p className="nh-kicker nh-kicker--dark">Why Ralypto</p>
+            <h2 id="nh-why-h" className="nh-why__title">Built together, on purpose.</h2>
+          </Reveal>
           <TextReveal
             as="p"
-            className="hm-why__statement"
+            className="nh-why__statement"
             text="We believe the best products happen when software, hardware, and design are built together as one continuous discipline."
           />
-
-          <ul className="hm-why">
+          <StaggerIn className="nh-why__grid" stagger={0.1}>
             {why.map((w, i) => (
-              <li key={w.t} data-reveal style={{ transitionDelay: `${i * 0.08}s` }}>
-                <span className="hm-why__n" aria-hidden="true">0{i + 1}</span>
+              <StaggerItem key={w.t} className="nh-why__item">
+                <span className="nh-why__n" aria-hidden="true">0{i + 1}</span>
                 <h3>{w.t}</h3>
                 <p>{w.d}</p>
-              </li>
+              </StaggerItem>
             ))}
-          </ul>
+          </StaggerIn>
         </div>
       </section>
 
-      {/* Interactive Tactile Console Keypad */}
       <InteractiveConsole />
 
-      {/* 5. Selected work (Pinned Horizontal Scroll Section) */}
       <HorizontalProjects projects={work} />
 
-      {/* Marquee Ticker 2 (Reverse direction, dark theme continuation) */}
-      <div className="hm-marquee-strip--dark" data-theme="dark">
+      <div className="nh-marquee--dark" data-theme="dark">
         <Marquee reverse speed={32} />
       </div>
 
-      {/* 6. Final CTA */}
-      <section className="hm-cta" data-theme="light" aria-labelledby="hm-cta-h">
-        <div className="hm-wrap">
-          <h2 id="hm-cta-h">Have an idea? Let&apos;s build it together.</h2>
-          <p>Whether you need software, creative services, or innovative hardware, let&apos;s make it happen.</p>
-          <Link href="/contact" className="hm-btn hm-btn--amber">Contact Ralypto</Link>
-          <p className="hm-cta__small">
-            <a href={`mailto:${site.email}`}>{site.email}</a> ·{" "}
-            <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noreferrer">WhatsApp</a>
-          </p>
+      {/* CTA */}
+      <section className="nh-cta" data-theme="light" aria-labelledby="nh-cta-h">
+        <div className="nh-wrap">
+          <Reveal>
+            <p className="nh-kicker nh-kicker--center">Have an idea?</p>
+            <h2 id="nh-cta-h">Let&apos;s build it together.</h2>
+            <p className="nh-sub nh-sub--center">Software, creative services, or innovative hardware — tell us where to start.</p>
+            <Magnetic className="nh-cta__btn">
+              <Link href="/contact" className="nh-btn nh-btn--amber nh-btn--lg">
+                Contact Ralypto <span aria-hidden="true">→</span>
+              </Link>
+            </Magnetic>
+            <p className="nh-cta__small">
+              <a href={`mailto:${site.email}`}>{site.email}</a>
+              <span aria-hidden="true">·</span>
+              <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noreferrer">WhatsApp</a>
+            </p>
+          </Reveal>
         </div>
       </section>
     </div>

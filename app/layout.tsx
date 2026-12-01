@@ -5,6 +5,7 @@ import LabCursor from "@/components/LabCursor";
 import RevealOnScroll from "@/components/RevealOnScroll";
 import Chapters from "@/components/Chapters";
 import SmoothScroll from "@/components/SmoothScroll";
+import Chipi from "@/components/Chipi";
 import { site } from "@/lib/content";
 import "@fontsource-variable/figtree";
 import "@fontsource-variable/sora";
@@ -29,6 +30,9 @@ import "@/styles/products.css";
 import "@/styles/home-simple.css";
 import "@/styles/nav-dropdown.css";
 import "@/styles/yuyk-motion.css";
+import "@/styles/pro.css";
+import "@/styles/chipi.css";
+import "@/styles/home-new.css";
 import "@/styles/mobile.css";
 
 export const metadata: Metadata = {
@@ -202,6 +206,7 @@ export default function RootLayout({
         <RevealOnScroll />
         <Chapters />
         <SmoothScroll />
+        <Chipi />
       </body>
     </html>
   );
