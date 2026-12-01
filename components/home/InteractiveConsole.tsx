@@ -48,6 +48,12 @@ export default function InteractiveConsole() {
     });
   }, []);
 
+  const handleBackspace = useCallback(() => {
+    setActiveKey("backspace");
+    setTimeout(() => setActiveKey(null), 150);
+    setTyped((prev) => prev.slice(0, -1));
+  }, []);
+
   // Listen to real physical keyboard events
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -59,13 +65,13 @@ export default function InteractiveConsole() {
       if (/^[a-z]$/.test(char)) {
         pressKey(char);
       } else if (e.key === "Backspace") {
-        setTyped((prev) => prev.slice(0, -1));
+        handleBackspace();
       }
     };
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [pressKey]);
+  }, [pressKey, handleBackspace]);
 
   return (
     <section className="yk-console-sec" data-theme="navy" aria-label="Playable tactile hardware console">
@@ -110,6 +116,17 @@ export default function InteractiveConsole() {
                     </button>
                   );
                 })}
+                {rowIdx === KEYBOARD_ROWS.length - 1 && (
+                  <button
+                    type="button"
+                    className={`yk-key yk-key--wide ${activeKey === "backspace" ? "is-down" : ""}`}
+                    onClick={handleBackspace}
+                    aria-label="Backspace"
+                    title="Backspace"
+                  >
+                    <span aria-hidden="true">⌫</span>
+                  </button>
+                )}
               </div>
             ))}
           </div>

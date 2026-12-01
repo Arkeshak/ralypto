@@ -927,6 +927,13 @@ body[data-theme="dark"] {
   box-shadow: 0 0 12px rgba(255, 175, 13, 0.35);
 }
 
+.yk-key--wide {
+  min-width: clamp(46px, 9.5vw, 82px);
+  padding: 0 0.65rem;
+  font-size: clamp(0.9rem, 2vw, 1.15rem);
+  background: #102159;
+}
+
 .yk-console__toast {
   margin-top: 1.2rem;
   font-family: var(--f-mono);
