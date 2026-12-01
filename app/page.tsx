@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { labs, getProject, projects, site, LabId } from "@/lib/content";
 import HeroSpotlight from "@/components/home/HeroSpotlight";
-import ChipiTeaser from "@/components/home/ChipiTeaser";
+import ProductsPromo from "@/components/home/ProductsPromo";
 import HomeMotion from "@/components/home/HomeMotion";
 import LabPreview from "@/components/home/LabPreview";
 import ScrollTheme from "@/components/home/ScrollTheme";
@@ -42,7 +42,14 @@ const why = [
   { t: "Clients worldwide", d: "Based in Sri Lanka, working with businesses everywhere." },
 ];
 
-const work = ["shop-erp", "cafe-brand", "pump-controller", "tea-leaf-plucking-robot"]
+const work = [
+  "shop-erp",
+  "cafe-brand",
+  "pump-controller",
+  "booking-agent",
+  "tea-leaf-plucking-robot",
+  "ai-security-monitoring",
+]
   .map((s) => getProject(s))
   .filter((p): p is NonNullable<typeof p> => Boolean(p));
 
@@ -130,9 +137,9 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 3. Featured product */}
+      {/* 3. Exclusive Products Promo */}
       <section className="hm-section hm-section--navy" data-theme="navy" aria-labelledby="hm-product">
-        <ChipiTeaser />
+        <ProductsPromo />
       </section>
 
       {/* 4. Why Ralypto */}
@@ -166,8 +173,10 @@ export default function Home() {
       {/* 5. Selected work (Pinned Horizontal Scroll Section) */}
       <HorizontalProjects projects={work} />
 
-      {/* Marquee Ticker 2 (Reverse direction) */}
-      <Marquee reverse speed={32} />
+      {/* Marquee Ticker 2 (Reverse direction, dark theme continuation) */}
+      <div className="hm-marquee-strip--dark" data-theme="dark">
+        <Marquee reverse speed={32} />
+      </div>
 
       {/* 6. Final CTA */}
       <section className="hm-cta" data-theme="light" aria-labelledby="hm-cta-h">

@@ -5,9 +5,9 @@ import { useEffect, useState, useCallback } from "react";
 const KEYBOARD_ROWS = ["qwertyuiop", "asdfghjkl", "zxcvbnm"];
 
 const EASTER_EGGS: Record<string, { title: string; desc: string }> = {
-  chipi: {
-    title: "CHIPI Companion Activated!",
-    desc: "OLED expressions calibrated & Petting sensor online. 🐾",
+  ralypto: {
+    title: "Ralypto Studio Core Active!",
+    desc: "Software, Creative & Hardware Labs running in sync. ✦",
   },
   code: {
     title: "Software Lab Shell Connected",
@@ -76,7 +76,7 @@ export default function InteractiveConsole() {
           </p>
           <h2 style={{ color: "#fff" }}>Play with the console.</h2>
           <p style={{ color: "#9aa6c8" }}>
-            Tap or type on your physical keyboard. Try typing <strong>&ldquo;chipi&rdquo;</strong>, <strong>&ldquo;code&rdquo;</strong>, or <strong>&ldquo;robot&rdquo;</strong>.
+            Tap or type on your physical keyboard. Try typing <strong>&ldquo;ralypto&rdquo;</strong>, <strong>&ldquo;code&rdquo;</strong>, or <strong>&ldquo;robot&rdquo;</strong>.
           </p>
         </header>
 
