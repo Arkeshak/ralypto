@@ -117,16 +117,24 @@
   transform: translate(-50%, 0);
 }
 @media (hover: hover) and (min-width: 861px) {
-  .nav__dd:hover .nav__menu,
-  .nav__dd:focus-within .nav__menu {
+  .nav__dd:not(.is-dismissed):hover .nav__menu,
+  .nav__dd:not(.is-dismissed):has(:focus-visible) .nav__menu {
     opacity: 1;
     visibility: visible;
     transform: translate(-50%, 0);
   }
-  .nav__dd:hover .nav__dd-btn svg,
-  .nav__dd:focus-within .nav__dd-btn svg {
+  .nav__dd:not(.is-dismissed):hover .nav__dd-btn svg,
+  .nav__dd:not(.is-dismissed):has(:focus-visible) .nav__dd-btn svg {
     transform: rotate(180deg);
   }
+}
+
+.nav__dd.is-dismissed .nav__menu {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transform: translate(-50%, 6px) !important;
+  transition: none !important;
 }
 
 /* ==========================================================================

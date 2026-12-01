@@ -109,7 +109,9 @@ export default function Nav() {
         <div
           className={`nav__dd ${dd ? "is-open" : ""} ${dismissed ? "is-dismissed" : ""}`}
           ref={ddRef}
-          onMouseLeave={() => setDismissed(false)}
+          onMouseEnter={() => {
+            if (dismissed) setDismissed(false);
+          }}
         >
           <Link
             href="/#services"
