@@ -15,7 +15,7 @@ const models: { id: ModelId; name: string; blurb: string; specs: [string, string
   {
     id: "arm",
     name: "Robot arm",
-    blurb: "A four-joint arm that picks and places parts. Every joint is a servo we program and tune.",
+    blurb: "A four-joint arm that picks and places parts. Every joint is a servo we program and tune — with a wrist camera for inspection.",
     specs: [
       ["Joints", "4 servos + gripper"],
       ["Reach", "32 cm"],
@@ -26,9 +26,9 @@ const models: { id: ModelId; name: string; blurb: string; specs: [string, string
   {
     id: "meter",
     name: "Smart water meter",
-    blurb: "Clips onto a pipe, measures flow, and sends daily usage and leak alerts to your phone.",
+    blurb: "Clips onto a pipe, measures flow through a turbine cell, and sends daily usage and leak alerts to your phone.",
     specs: [
-      ["Sensor", "Hall-effect flow"],
+      ["Sensor", "Turbine + Hall-effect"],
       ["Link", "Wi-Fi to phone app"],
       ["Power", "Mains + backup cell"],
       ["Alert", "Leaks within 1 hour"],
@@ -37,7 +37,7 @@ const models: { id: ModelId; name: string; blurb: string; specs: [string, string
   {
     id: "controller",
     name: "Pump controller",
-    blurb: "Switches a water pump from tank level, with dry-run protection and a phone switch.",
+    blurb: "Switches a water pump from tank level, with dry-run protection, a signal tower and a phone switch.",
     specs: [
       ["Board", "Custom PCB, KiCad"],
       ["Switching", "2 relays, 10 A"],
@@ -74,14 +74,24 @@ export default function HardwareViewer({ compact = false }: { compact?: boolean 
   }, []);
 
   const m = models.find((x) => x.id === model)!;
+  const idx = models.findIndex((x) => x.id === model);
 
   return (
     <div className={`h3d ${compact ? "h3d--compact" : ""}`}>
       <div className="h3d__stage" ref={stageRef}>
+        <div className="h3d__stage-bar">
+          <span className="hw-sc-dots" aria-hidden="true"><i /><i /><i /></span>
+          <span className="h3d__stage-name">MODEL {String(idx + 1).padStart(2, "0")} · {m.name.toUpperCase()}</span>
+          <span className="hw-sc-live"><i />LIVE</span>
+        </div>
         {visible && <HardwareScene model={model} labels={labels} animate={animate} />}
         <p className="h3d__hint" aria-hidden="true">
           Drag to turn it around
         </p>
+        <span className="h3d__corner h3d__corner--tl" aria-hidden="true" />
+        <span className="h3d__corner h3d__corner--tr" aria-hidden="true" />
+        <span className="h3d__corner h3d__corner--bl" aria-hidden="true" />
+        <span className="h3d__corner h3d__corner--br" aria-hidden="true" />
       </div>
 
       <div className="h3d__panel">
@@ -112,14 +122,24 @@ export default function HardwareViewer({ compact = false }: { compact?: boolean 
           </tbody>
         </table>
 
-        <label className="h3d__toggle">
-          <input
-            type="checkbox"
-            checked={labels}
-            onChange={(e) => setLabels(e.target.checked)}
-          />
-          Show part names
-        </label>
+        <div className="h3d__toggles">
+          <label className="h3d__toggle">
+            <input
+              type="checkbox"
+              checked={labels}
+              onChange={(e) => setLabels(e.target.checked)}
+            />
+            Show part names
+          </label>
+          <label className="h3d__toggle">
+            <input
+              type="checkbox"
+              checked={animate}
+              onChange={(e) => setAnimate(e.target.checked)}
+            />
+            Animate
+          </label>
+        </div>
 
         <Link href="/contact?need=hardware" className="btn">
           Build a device like this

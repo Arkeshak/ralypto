@@ -45,15 +45,30 @@ export default function ExplodedView() {
             title="Inside a build"
             intro="Every device we make is drawn before it is built. Scroll to take this one apart: each layer is designed, sourced and tested on its own."
           />
+          <div className="exploded__meter" aria-hidden="true">
+            <div className="exploded__meter-track">
+              <span style={{ transform: `scaleX(${spread})` }} />
+            </div>
+            <span className="exploded__meter-label">DISASSEMBLY {Math.round(spread * 100)}%</span>
+          </div>
         </div>
         <div className="exploded__stage" aria-label="Exploded view of a device, top cover to base">
+          <span className="exploded__axis" aria-hidden="true" />
           {layers.map((l, i) => (
             <div
               key={l.name}
               className={`layer layer--${i}`}
-              style={{ transform: `translateY(${(i - 2) * spread * 46}px)` }}
+              style={{ transform: `translateY(${(i - 2) * spread * 52}px)` }}
             >
-              <span className="layer__plate" aria-hidden="true" />
+              <span className="layer__plate" aria-hidden="true">
+                <i className="layer__screw layer__screw--a" />
+                <i className="layer__screw layer__screw--b" />
+                <i className="layer__screw layer__screw--c" />
+                <i className="layer__screw layer__screw--d" />
+              </span>
+              <span className="layer__idx" aria-hidden="true" style={{ opacity: spread }}>
+                {String(i + 1).padStart(2, "0")}
+              </span>
               <span className="layer__label" style={{ opacity: spread }}>
                 <strong>{l.name}</strong> {l.note}
               </span>

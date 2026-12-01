@@ -25,8 +25,8 @@ export default function HardwarePage() {
             <div className="lab-band__inner">
               <SectionHead
                 label={<LabLabel lab="hardware" name="3D models" />}
-                title="Turn our builds around"
-                intro="Drag any model to look at it from every side. Switch on part names to see what goes inside."
+                title="Engineering you can inspect"
+                intro="Fully dressed assemblies — servos, wiring, fasteners and all. Drag any model around, toggle part names, and see what goes inside."
               />
               <HardwareViewer />
             </div>

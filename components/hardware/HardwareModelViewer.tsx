@@ -57,8 +57,8 @@ export default function HardwareModelViewer({
           [ Model sleeping ]
         </p>
       )}
-      <p className="h3d__hint" aria-hidden="true" style={{ position: 'absolute', bottom: '1rem', left: '0', width: '100%', textAlign: 'center', opacity: 0.6, fontSize: '0.85rem' }}>
-        Drag to rotate
+      <p className="h3d__hint hw-sc-hint" aria-hidden="true">
+        Drag to rotate · Scroll-proof
       </p>
     </div>
   );

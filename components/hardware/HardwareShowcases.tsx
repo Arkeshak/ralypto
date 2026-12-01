@@ -9,6 +9,7 @@ import LabLabel from "../LabLabel";
 const showcases = [
   {
     id: "cad",
+    tag: "DWG · CAD-01",
     title: "Mechanical CAD Design and 3D Modelling",
     description: "Design mechanical parts, enclosures, brackets, mechanisms, robot frames and product concepts using SolidWorks or Fusion 360.",
     capabilities: [
@@ -21,6 +22,7 @@ const showcases = [
   },
   {
     id: "iot",
+    tag: "PCB · IOT-02",
     title: "Embedded Systems and IoT",
     description: "Develop programs and electronics-based solutions using ESP32, Arduino, Raspberry Pi and sensors.",
     capabilities: [
@@ -34,6 +36,7 @@ const showcases = [
   },
   {
     id: "robotics",
+    tag: "SIM · ROB-03",
     title: "Robotics and Simulation",
     description: "Help clients develop or test robots virtually before building physical hardware.",
     capabilities: [
@@ -47,6 +50,7 @@ const showcases = [
   },
   {
     id: "vision",
+    tag: "AI · VIS-04",
     title: "Computer Vision and AI Integration",
     description: "Develop computer-vision solutions that combine camera input, image processing and AI models.",
     capabilities: [
@@ -60,6 +64,7 @@ const showcases = [
   },
   {
     id: "automation",
+    tag: "PLC · AUT-05",
     title: "Industrial Automation",
     description: "Help businesses automate repetitive processes and develop control-system prototypes.",
     capabilities: [
@@ -73,6 +78,7 @@ const showcases = [
   },
   {
     id: "product",
+    tag: "NPD · PRD-06",
     title: "Product Development and Prototyping",
     description: "Turn a client's idea into a design that can eventually become a real product.",
     capabilities: [
@@ -86,6 +92,7 @@ const showcases = [
   },
   {
     id: "3d-printing",
+    tag: "FDM · PRN-07",
     title: "3D Printing & Rapid Prototyping",
     description: "Turn suitable digital designs into physical prototypes using 3D printing. This capability supports mechanical CAD design, custom enclosures, brackets, robotics components and product development.",
     capabilities: [
@@ -107,7 +114,7 @@ export default function HardwareShowcases() {
     setActiveModelStates(prev => ({
       ...prev,
       [id]: {
-        ...prev[id],
+        labels: prev[id]?.labels ?? true,
         exploded: !prev[id]?.exploded
       }
     }));
@@ -117,40 +124,45 @@ export default function HardwareShowcases() {
     setActiveModelStates(prev => ({
       ...prev,
       [id]: {
-        ...prev[id],
+        exploded: prev[id]?.exploded ?? false,
         labels: prev[id]?.labels === undefined ? false : !prev[id]?.labels
       }
     }));
   };
 
   return (
-    <section className="lab-band lab-band--a hw-showcases-band" data-chapter="Capabilities">
+    <section className="lab-band lab-band--a hw-showcases-band" data-chapter="Capabilities" id="capabilities">
       <div className="lab-band__inner">
         <SectionHead
           label={<LabLabel lab="hardware" name="Capabilities" />}
-          title="Hardware capabilities"
-          intro="Explore interactive demonstrations of the engineering services we offer."
+          title="Seven disciplines. One lab."
+          intro="Every capability below runs as a live interactive demo — drag the models, toggle part names, and pull assemblies apart."
         />
-        
+
         <div className="hw-showcases-list">
           {showcases.map((sc, i) => {
             const isReversed = i % 2 !== 0;
             const state = activeModelStates[sc.id] || { exploded: false, labels: true };
-            
+            const num = String(i + 1).padStart(2, "0");
+
             return (
               <div key={sc.id} className={`hw-sc-row ${isReversed ? 'hw-sc-row--reversed' : ''}`} data-reveal style={{ transitionDelay: '0.1s' }}>
                 <div className="hw-sc-content">
+                  <p className="hw-sc-index">
+                    <span className="hw-sc-num">{num}</span>
+                    <span className="hw-sc-tag">{sc.tag}</span>
+                  </p>
                   <h3>{sc.title}</h3>
                   <p className="hw-sc-desc">{sc.description}</p>
-                  
-                  <h4>What we can do:</h4>
+
+                  <h4>What we can do</h4>
                   <ul className="hw-sc-caps">
                     {sc.capabilities.map((c, idx) => (
                       <li key={idx}>{c}</li>
                     ))}
                   </ul>
 
-                  <h4>Tools & Tech:</h4>
+                  <h4>Tools &amp; tech</h4>
                   <div className="hw-sc-tools">
                     {sc.tools.map((t, idx) => (
                       <span key={idx} className="hw-sc-tool-chip">{t}</span>
@@ -161,18 +173,26 @@ export default function HardwareShowcases() {
                     Discuss a similar project
                   </Link>
                 </div>
-                
+
                 <div className="hw-sc-model-panel">
                   {(sc as any).photo && (
-                    <div style={{ marginBottom: '1.5rem', borderRadius: '8px', overflow: 'hidden', border: '1px solid var(--hw-line)' }}>
+                    <div className="hw-sc-photo">
                       <picture>
                         <source srcSet={((sc as any).photo as string).replace(/\.(png|jpe?g)$/i, ".webp")} type="image/webp" />
-                        <img src={(sc as any).photo} alt={sc.title} loading="lazy" decoding="async" style={{ width: '100%', display: 'block', maxHeight: '400px', objectFit: 'cover' }} />
+                        <img src={(sc as any).photo} alt={sc.title} loading="lazy" decoding="async" />
                       </picture>
+                      <span className="hw-sc-photo-cap">Our print farm · Creality</span>
                     </div>
                   )}
-                  <div className="hw-sc-viewer-wrapper">
-                    <HardwareModelViewer modelId={sc.id} labels={state.labels} exploded={state.exploded} />
+                  <div className="hw-sc-viewer-frame">
+                    <div className="hw-sc-viewer-bar">
+                      <span className="hw-sc-dots" aria-hidden="true"><i /><i /><i /></span>
+                      <span className="hw-sc-viewer-name">{sc.tag} · INTERACTIVE</span>
+                      <span className="hw-sc-live"><i />LIVE</span>
+                    </div>
+                    <div className="hw-sc-viewer-wrapper">
+                      <HardwareModelViewer modelId={sc.id} labels={state.labels} exploded={state.exploded} />
+                    </div>
                   </div>
                   <div className="hw-sc-controls">
                     <label className="h3d__toggle">
